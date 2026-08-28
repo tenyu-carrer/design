@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Noto Sans JP", sans-serif; color: #10333c; background: #ffffff; -webkit-font-smoothing: antialiased; text-wrap: pretty; overflow-x: hidden; }
+  a { color: #00a99d; text-decoration: none; }
+  a:hover { color: #007a73; }
+  * { box-sizing: border-box; }
+  img { max-width: 100%; height: auto; display: block; }
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  section { position: relative; overflow: hidden; padding-left: 24px; padding-right: 24px; }
+  .wrap { max-width: 1080px; margin: 0 auto; min-width: 0; }
+  .w-1000 { max-width: 1000px; }
+  .w-900  { max-width: 900px; }
+  .w-880  { max-width: 880px; }
+  .w-620  { max-width: 620px; }
+
+  /* ===== Robust class-based grid systems (replaces fragile inline-style targeting) ===== */
+  .g2    { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-width: 0; }
+  .g3    { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; min-width: 0; }
+  .g4    { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; min-width: 0; }
+  .g-hero{ display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; min-width: 0; }
+  .g-ba  { display: grid; grid-template-columns: 1fr 64px 1fr; gap: 0; align-items: center; min-width: 0; }
+  .g-step{ display: grid; grid-template-columns: 92px 1fr 250px; gap: 26px; align-items: center; min-width: 0; }
+  .g-reco{ display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; min-width: 0; }
+  .g-diag{ display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; min-width: 0; }
+  .g-stat{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-width: 0; }
+  .g-bento{ display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; min-width: 0; }
+  .g-bars5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; align-items: end; height: 132px; }
+  .g-bars10{ display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+
+  .span-row2 { grid-row: span 2; }
+  .span-col2 { grid-column: span 2; }
+  .span-all  { grid-column: 1 / -1; }
+
+  * , *::before, *::after { min-width: 0; }
+
+  /* ===== Fluid, class-based type scales (no more relying on exact inline-style matches) ===== */
+  .h1        { margin: 0; font-weight: 900; letter-spacing: -.01em; font-size: clamp(34px, 5.2vw, 60px); line-height: 1.26; }
+  .display-1 { font-family: Outfit, sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1; font-size: clamp(46px, 9vw, 96px); }
+  .display-2 { font-family: Outfit, sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1; font-size: clamp(40px, 7vw, 80px); }
+  .display-3 { font-family: Outfit, sans-serif; font-weight: 800; line-height: 1; font-size: clamp(30px, 5vw, 52px); }
+  .display-4 { font-family: Outfit, sans-serif; font-weight: 800; line-height: 1; font-size: clamp(34px, 5vw, 60px); }
+
+  h2 { margin: 0; font-weight: 900; line-height: 1.4; font-size: clamp(26px, 4vw, 40px); }
+  h3 { margin: 0; font-weight: 900; line-height: 1.5; }
+
+  /* ===== Header ===== */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid #e3f0ec; }
+  .header-row { display: flex; align-items: center; gap: 24px; padding: 14px 24px; }
+  .brand-mark { position: relative; width: 40px; height: 40px; flex: none; border-radius: 12px; background: linear-gradient(135deg,#0b8f86,#00a99d); display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(11,143,134,.28); }
+  .brand-title { font-size: 19px; font-weight: 900; letter-spacing: .02em; }
+  nav.main-nav { margin-left: auto; display: flex; align-items: center; gap: 26px; }
+  nav.main-nav a { font-size: 14px; font-weight: 700; color: #10333c; white-space: nowrap; }
+  .btn-cta { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg,#ff8a3d,#ff5a3c); color: #fff; font-weight: 900; padding: 13px 24px; border-radius: 999px; box-shadow: 0 8px 20px rgba(255,90,60,.32); white-space: nowrap; }
+  .btn-cta:hover { color: #fff; filter: brightness(1.06); }
+
+  /* ===== FV badge pills / stat chips ===== */
+  .fv-badges { margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .fv-chip { display: flex; align-items: baseline; gap: 5px; background: #fff; border: 1px solid #cbe9e3; border-radius: 14px; padding: 11px 16px; box-shadow: 0 6px 16px rgba(16,51,60,.05); white-space: nowrap; }
+  .fv-price-cta { margin-top: 34px; display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+
+  /* ===== FAQ ===== */
+  .faq-item { background: #fff; border-radius: 22px; padding: 30px 34px; box-shadow: 0 12px 30px rgba(16,51,60,.06); }
+
+  /* ===== Sticky bottom bar ===== */
+  .sticky-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-top: 1px solid #e3f0ec; padding: 12px 24px; }
+  .sticky-bar-row { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .sticky-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .sticky-cta { margin-left: auto; background: linear-gradient(135deg,#ff8a3d,#ff5a3c); color: #fff; padding: 15px 34px; border-radius: 999px; font-weight: 900; font-size: 16px; box-shadow: 0 10px 24px rgba(255,90,60,.3); white-space: nowrap; }
+  .sticky-cta:hover { color: #fff; filter: brightness(1.06); }
+
+  /* ===================== Responsive: tablet & mobile ===================== */
+  @media (max-width: 900px) {
+    body { overflow-x: hidden; }
+    .header-row { padding: 10px 16px; gap: 12px; }
+    nav.main-nav { display: none; }
+    .brand-title { font-size: 16px; }
+
+    section { padding-left: 18px; padding-right: 18px; }
+    .fv { padding-top: 46px; padding-bottom: 60px; }
+
+    .g2, .g3, .g4, .g-hero, .g-reco, .g-diag, .g-bento { grid-template-columns: 1fr; }
+    .g-bento { gap: 14px; }
+    .span-row2, .span-col2 { grid-row: auto; grid-column: auto; }
+
+    .g-ba { grid-template-columns: 1fr; gap: 34px; }
+    .g-ba .ba-arrow { transform: rotate(90deg); margin: 0 auto; }
+
+    .g-step { grid-template-columns: 1fr; gap: 18px; padding: 22px; }
+    .g-step .step-num { margin: 0 auto; }
+    .g-step .step-visual { width: 100%; }
+
+    .fv-cta { width: 100%; justify-content: center; text-align: center; padding: 17px 20px; font-size: 17px; }
+    .floaty { animation: none; }
+
+    h2 { line-height: 1.45; }
+    h3 { line-height: 1.45; }
+  }
+
+  @media (max-width: 560px) {
+    section { padding-top: 68px; padding-bottom: 68px; }
+    .fv { padding-top: 34px; }
+    p, li { overflow-wrap: anywhere; }
+
+    .fv-badges > .fv-chip { flex: 1 1 calc(50% - 10px); justify-content: center; }
+
+    .g-stat { grid-template-columns: 1fr; }
+    .sticky-price { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .sticky-cta { width: 100%; text-align: center; }
+    .sticky-bar-row { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-row">
+    <div class="brand-mark">
+      <span style="font-family:Outfit,sans-serif;font-size:16px;font-weight:800;color:#fff;letter-spacing:.02em">AI</span>
+    </div>
+    <div style="display:flex;flex-direction:column;line-height:1.15">
+      <span style="font-family:Outfit,sans-serif;font-size:11px;letter-spacing:.22em;color:#00a99d;font-weight:700">AI PRACTICAL PROGRAM</span>
+      <strong class="brand-title">AI実践プログラム</strong>
+    </div>
+    <nav class="main-nav">
+      <a href="#roadmap">5STEP</a>
+      <a href="#contents">18講座</a>
+      <a href="#price">価格</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://info.career-design.co.jp/p/aOalUfigFR77" class="btn-cta">第1期価格で受講する</a>
+    </nav>
+  </div>
+</header>
+
+<section class="fv" data-screen-label="01 FV" style="background:linear-gradient(180deg,#eefaf6 0%,#e4f5f7 60%,#ffffff 100%);padding-top:84px;padding-bottom:96px">
+  <div style="position:absolute;top:-140px;right:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(0,169,157,.20),rgba(0,169,157,0))"></div>
+  <div class="wrap g-hero" style="position:relative">
+    <div>
+      <div style="display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid #cbe9e3;color:#007a73;font-size:13px;font-weight:700;padding:9px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(16,51,60,.06)">
+        <span style="width:7px;height:7px;border-radius:50%;background:#ff5a3c"></span>5STEP・全18講座・260レッスン／第1期募集
+      </div>
+      <h1 class="h1" style="margin-top:22px">
+        AIを<span style="color:#0b8f86">「知っている」</span>から、<br>
+        <span style="position:relative;display:inline-block">
+          <span style="position:absolute;left:0;right:0;bottom:6px;height:16px;background:linear-gradient(90deg,rgba(255,200,60,.55),rgba(255,138,61,.35));border-radius:8px"></span>
+          <span style="position:relative">「使える」へ。</span>
+        </span>
+      </h1>
+      <p style="margin:28px 0 0;font-size:18px;line-height:2;font-weight:500;color:#3c5c64">
+        ChatGPTを触ったことはある。でも、<br>
+        「結局、何をどう使えばいいのかわからない」<br>
+        そんな方のために。
+      </p>
+      <p style="margin:22px 0 0;font-size:17px;line-height:1.9;font-weight:700">
+        仕事だけでなく、毎日の暮らしや趣味まで。<br>
+        AIの基礎から、主要ツール、仕事への活用、自動化まで。<br>
+        AI時代に必要なスキルを、5STEP・全18講座で体系的に。
+      </p>
+      <div class="fv-badges">
+        <div class="fv-chip"><strong style="font-family:Outfit,sans-serif;font-size:22px;font-weight:800;color:#0b8f86">18</strong><span style="font-size:12px;font-weight:800">講座</span></div>
+        <div class="fv-chip"><strong style="font-family:Outfit,sans-serif;font-size:22px;font-weight:800;color:#0b8f86">260</strong><span style="font-size:12px;font-weight:800">レッスン</span></div>
+        <div class="fv-chip"><strong style="font-family:Outfit,sans-serif;font-size:22px;font-weight:800;color:#0b8f86">100</strong><span style="font-size:12px;font-weight:800">時間超の動画</span></div>
+        <div class="fv-chip"><strong style="font-family:Outfit,sans-serif;font-size:22px;font-weight:800;color:#0b8f86">5-10</strong><span style="font-size:12px;font-weight:800">分／レッスン</span></div>
+      </div>
+      <div class="fv-price-cta">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <span style="font-size:13px;font-weight:700;color:#ff5a3c">第1期リリース価格</span>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <strong class="display-3">39,800</strong>
+            <span style="font-size:18px;font-weight:900">円（税込）</span>
+          </div>
+          <span style="font-size:12px;color:#7b969d;text-decoration:line-through">本来198,000円相当として設計</span>
+        </div>
+        <a href="https://info.career-design.co.jp/p/aOalUfigFR77" class="btn-cta fv-cta" style="flex-direction:column;gap:2px;padding:20px 44px;font-size:19px">
+          第1期限定価格で受講する
+          <span style="font-size:11px;font-weight:500;opacity:.9">お申し込みは1分で完了します</span>
+        </a>
+      </div>
+    </div>
+    <div class="floaty" style="position:relative;animation:floaty 6s ease-in-out infinite">
+      <div style="position:relative;border-radius:28px;overflow:hidden;box-shadow:0 26px 60px rgba(16,51,60,.16);background:#fff;aspect-ratio:3/4">
+        <img src="https://utagesystem.s3.ap-northeast-1.amazonaws.com/t9eRUlK7HJtH/4yKBz6oyucOcgZyQ9Pc570mw0JZTy835YB4nVvU2.png" alt="AI実践プログラム" style="width:100%;height:100%;object-fit:contain">
+      </div>
+      <div style="position:absolute;left:16px;bottom:16px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:0 14px 34px rgba(16,51,60,.14);display:flex;flex-direction:column;gap:2px;max-width:calc(100% - 32px)">
+        <span style="font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.14em;color:#00a99d;font-weight:700">STEP 1 → 5</span>
+        <strong style="font-size:15px;font-weight:900">学ぶ順番が決まっている</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="02 共感" style="padding:104px 24px;background:#fff">
+  <div class="wrap w-1000">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#00a99d;font-weight:700">CHECK</p>
+    <h2 style="margin-top:14px;text-align:center">こんな状態になっていませんか？</h2>
+    <div class="g3" style="margin-top:48px">
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">ChatGPTは使ったことがある</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">でも質問や文章作成くらいしか使っていない</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">GeminiやClaudeとの違いがよくわからない</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">画像AIや動画AIにも興味はある</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">AIを仕事に使いたいけれど方法がわからない</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">自動化という言葉は聞くけれど難しそう</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">YouTubeやSNSで調べても情報がバラバラ</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">AIの進化が速すぎて追いつけない</span></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e3f0ec;border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(16,51,60,.06)"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;box-shadow:0 4px 10px rgba(0,169,157,.3)">✓</span><span style="font-size:15px;font-weight:700;line-height:1.7">「いつかちゃんと勉強しよう」と思ったままになっている</span></div>
+    </div>
+    <div style="margin-top:44px;background:linear-gradient(135deg,#0b8f86,#0d6f78);border-radius:26px;padding:clamp(24px,5vw,44px);text-align:center;color:#fff">
+      <p style="margin:0;font-size:16px;line-height:2;font-weight:500;opacity:.92">もし1つでも当てはまるなら、あなたに必要なのは、<br>さらに多くのAI情報を集めることではありません。</p>
+      <p style="margin:22px 0 0;font-size:15px;font-weight:700;opacity:.8">必要なのは、</p>
+      <p style="margin:10px 0 0;font-size:clamp(26px,5vw,40px);font-weight:900;line-height:1.4">「何を、どの順番で学ぶか」です。</p>
+      <div style="margin-top:30px;display:flex;justify-content:center;align-items:flex-end;gap:8px">
+        <span style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35)"></span>
+        <span style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.55)"></span>
+        <span style="width:26px;height:26px;border-radius:50%;background:#fff"></span>
+        <span style="width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.55)"></span>
+        <span style="width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35)"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="03 問題深掘り" style="padding:104px 24px;background:#f6fbfa">
+  <div class="wrap w-1000">
+    <p style="margin:0;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#00a99d;font-weight:700">THE REAL PROBLEM</p>
+    <h2 style="margin-top:14px">AI学習で一番難しいのは<br>「情報がないこと」ではありません。</h2>
+    <div class="g2" style="margin-top:40px">
+      <div>
+        <p style="margin:0;font-size:17px;line-height:2;font-weight:500;color:#3c5c64">むしろ逆です。YouTube、SNS、ニュースを見るだけでも、次から次へと新しい情報が入ってきます。</p>
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px">
+          <span style="background:#fff;border:1px solid #dcefea;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">ChatGPT</span>
+          <span style="background:#fff;border:1px solid #dcefea;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">Gemini</span>
+          <span style="background:#fff;border:1px solid #dcefea;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">Claude</span>
+          <span style="background:#fff;border:1px solid #dcefea;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">画像生成AI</span>
+          <span style="background:#fff;border:1px solid #dcefea;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">動画AI</span>
+          <span style="background:#fff;border:1px solid #dcefea;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">GPTs</span>
+          <span style="background:#fff;border:1px solid #dcefea;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">Make</span>
+          <span style="background:#fff;border:1px solid #dcefea;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:700">Zapier……</span>
+        </div>
+        <div style="margin-top:26px;background:#fff;border:1px solid #dcefea;border-radius:20px;padding:22px 24px">
+          <div style="display:flex;justify-content:center;gap:6px">
+            <span style="width:26px;height:8px;border-radius:4px;background:#cbe9e3;transform:rotate(-8deg)"></span>
+            <span style="width:34px;height:8px;border-radius:4px;background:#a9e0d8;transform:rotate(6deg)"></span>
+            <span style="width:22px;height:8px;border-radius:4px;background:#cbe9e3;transform:rotate(-4deg)"></span>
+            <span style="width:30px;height:8px;border-radius:4px;background:#8fd8cf;transform:rotate(10deg)"></span>
+            <span style="width:26px;height:8px;border-radius:4px;background:#cbe9e3;transform:rotate(-12deg)"></span>
+          </div>
+          <p style="margin:10px 0 0;text-align:center;font-size:11px;font-weight:800;color:#7b969d">バラバラな情報</p>
+          <div style="margin:12px auto 0;width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:16px solid #0b8f86"></div>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">
+            <div style="height:12px;border-radius:6px;background:#0b8f86;width:100%"></div>
+            <div style="height:12px;border-radius:6px;background:#3fb9ac;width:88%"></div>
+            <div style="height:12px;border-radius:6px;background:#5fcfc4;width:76%"></div>
+            <div style="height:12px;border-radius:6px;background:#8fd8cf;width:64%"></div>
+            <div style="height:12px;border-radius:6px;background:#cbe9e3;width:52%"></div>
+          </div>
+          <p style="margin:12px 0 0;text-align:center;font-size:11px;font-weight:800;color:#0b8f86">5STEPに整理された学び順</p>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:0 16px 40px rgba(16,51,60,.08)">
+        <p style="margin:0;font-size:14px;font-weight:700;color:#7b969d">その結果、</p>
+        <p style="margin:12px 0 0;font-size:clamp(22px,3.5vw,28px);font-weight:900;line-height:1.5">「結局、何から学べばいいの？」<br>となってしまう。</p>
+        <div style="margin:28px 0 0;height:1px;background:#e3f0ec"></div>
+        <p style="margin:24px 0 0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">そこで本プログラムでは、AIについて必要な知識を、</p>
+        <p style="margin:10px 0 0;font-size:clamp(24px,4vw,34px);font-weight:900;color:#0b8f86">5つのSTEPに整理しました。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="04 5STEPロードマップ" id="roadmap" style="padding:110px 24px;background:linear-gradient(180deg,#0b8f86,#0a6c74);color:#fff">
+  <div class="wrap w-1000">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#8fe4da;font-weight:700">ROADMAP</p>
+    <h2 style="margin-top:14px;text-align:center;font-size:clamp(28px,5vw,44px)">迷わないための5STEP</h2>
+    <p style="margin:18px 0 0;text-align:center;font-size:16px;line-height:1.9;opacity:.85;font-weight:500">この順番で進むだけで、AIは「なんとなく」から「使える」に変わります。</p>
+    <div style="margin:40px auto 0;max-width:620px;background:rgba(255,255,255,.09);border:1px solid rgba(143,228,218,.28);border-radius:24px;padding:28px 32px 22px">
+      <p style="margin:0 0 20px;font-family:Outfit,sans-serif;font-size:11px;letter-spacing:.2em;color:#8fe4da;font-weight:700">AI SKILL GROWTH</p>
+      <div class="g-bars5">
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:22%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#8fe4da,rgba(143,228,218,.45))"></div></div>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:41%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#8fe4da,rgba(143,228,218,.45))"></div></div>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:62%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#a9f0e6,rgba(143,228,218,.5))"></div></div>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:81%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#c9f7ef,rgba(143,228,218,.55))"></div></div>
+        <div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#ffffff,rgba(255,255,255,.55))"></div></div>
+      </div>
+      <div class="g-bars5" style="height:auto;margin-top:10px;text-align:center">
+        <span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:700;opacity:.75">1</span>
+        <span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:700;opacity:.75">2</span>
+        <span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:700;opacity:.75">3</span>
+        <span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:700;opacity:.75">4</span>
+        <span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:700;opacity:.75">5</span>
+      </div>
+    </div>
+    <div style="margin-top:56px;display:flex;flex-direction:column;gap:18px">
+
+      <div class="g-step" style="background:rgba(255,255,255,.97);color:#10333c;border-radius:26px;padding:26px 30px;box-shadow:0 18px 44px rgba(4,48,50,.22)">
+        <div class="step-num" style="position:relative;width:92px;height:92px;border-radius:50%;background:conic-gradient(#0b8f86 20%,#e3f0ec 20%);display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;inset:8px;border-radius:50%;background:#fff"></div>
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.05">
+            <span style="font-family:Outfit,sans-serif;font-size:10px;letter-spacing:.18em;color:#00a99d;font-weight:700">STEP</span>
+            <strong style="font-family:Outfit,sans-serif;font-size:38px;font-weight:800;color:#0b8f86">1</strong>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:28px">AIを知る</h3>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">AIとは何か。安全な使い方から、AIへの上手な頼み方まで。<strong style="color:#10333c">AIを使うための土台をつくる。</strong></p>
+        </div>
+        <div class="step-visual" style="height:150px;border-radius:20px;background:linear-gradient(160deg,#ffffff,#eef8f5);border:1px solid #dcefea;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(16,51,60,.07);padding:14px;display:flex;flex-direction:column;justify-content:center;gap:9px">
+          <div style="display:flex;justify-content:flex-start">
+            <div style="max-width:78%;background:#fff;border:1px solid #dcefea;border-radius:12px 12px 12px 3px;padding:8px 11px;font-size:11px;font-weight:700;color:#3c5c64">これをまとめて</div>
+          </div>
+          <div style="display:flex;justify-content:flex-end">
+            <div style="max-width:82%;background:linear-gradient(135deg,#0b8f86,#00a99d);color:#fff;border-radius:12px 12px 3px 12px;padding:8px 11px;font-size:11px;font-weight:700">了解しました。要点は3つ…</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px;margin-top:2px">
+            <span style="width:7px;height:7px;border-radius:50%;background:#00a99d"></span>
+            <div style="flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#0b8f86 34%,#dcefea 34%)"></div>
+            <span style="font-family:Outfit,sans-serif;font-size:10px;font-weight:800;color:#7b969d">BASIC</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="width:3px;height:20px;background:linear-gradient(180deg,rgba(143,228,218,.2),rgba(143,228,218,.9));border-radius:3px"></div>
+        <div style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid rgba(143,228,218,.9)"></div>
+      </div>
+
+      <div class="g-step" style="background:rgba(255,255,255,.97);color:#10333c;border-radius:26px;padding:26px 30px;box-shadow:0 18px 44px rgba(4,48,50,.22)">
+        <div class="step-num" style="position:relative;width:92px;height:92px;border-radius:50%;background:conic-gradient(#00b8a6 40%,#e3f0ec 40%);display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;inset:8px;border-radius:50%;background:#fff"></div>
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.05">
+            <span style="font-family:Outfit,sans-serif;font-size:10px;letter-spacing:.18em;color:#00b8a6;font-weight:700">STEP</span>
+            <strong style="font-family:Outfit,sans-serif;font-size:38px;font-weight:800;color:#00a396">2</strong>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:28px">AIツールを使う</h3>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">ChatGPT／Gemini／Claude／画像生成AI／動画AI／特化型AI。主要なAIを知り、<strong style="color:#10333c">目的別に使える状態へ。</strong></p>
+        </div>
+        <div class="step-visual" style="height:150px;border-radius:20px;background:linear-gradient(160deg,#ffffff,#eef8f5);border:1px solid #dcefea;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(16,51,60,.07);padding:14px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px">
+          <div style="background:#fff;border:1px solid #dcefea;border-radius:11px;display:flex;align-items:center;gap:7px;padding:0 10px"><span style="width:9px;height:9px;border-radius:50%;background:#0b8f86"></span><span style="font-size:10px;font-weight:800">ChatGPT</span></div>
+          <div style="background:#fff;border:1px solid #dcefea;border-radius:11px;display:flex;align-items:center;gap:7px;padding:0 10px"><span style="width:9px;height:9px;border-radius:50%;background:#00a99d"></span><span style="font-size:10px;font-weight:800">Gemini</span></div>
+          <div style="background:#fff;border:1px solid #dcefea;border-radius:11px;display:flex;align-items:center;gap:7px;padding:0 10px"><span style="width:9px;height:9px;border-radius:50%;background:#5fcfc4"></span><span style="font-size:10px;font-weight:800">Claude</span></div>
+          <div style="background:#fff;border:1px solid #dcefea;border-radius:11px;display:flex;align-items:center;gap:7px;padding:0 10px"><span style="width:9px;height:9px;border-radius:2px;background:#ffb45f"></span><span style="font-size:10px;font-weight:800">画像AI</span></div>
+          <div style="background:#fff;border:1px solid #dcefea;border-radius:11px;display:flex;align-items:center;gap:7px;padding:0 10px"><span style="width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid #ff7a3d"></span><span style="font-size:10px;font-weight:800">動画AI</span></div>
+          <div style="background:#fff;border:1px solid #dcefea;border-radius:11px;display:flex;align-items:center;gap:7px;padding:0 10px"><span style="width:9px;height:9px;border-radius:50%;border:2px solid #7b969d"></span><span style="font-size:10px;font-weight:800">特化型AI</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="width:3px;height:20px;background:linear-gradient(180deg,rgba(143,228,218,.2),rgba(143,228,218,.9));border-radius:3px"></div>
+        <div style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid rgba(143,228,218,.9)"></div>
+      </div>
+
+      <div class="g-step" style="background:rgba(255,255,255,.97);color:#10333c;border-radius:26px;padding:26px 30px;box-shadow:0 18px 44px rgba(4,48,50,.22)">
+        <div class="step-num" style="position:relative;width:92px;height:92px;border-radius:50%;background:conic-gradient(#ff9f43 60%,#e3f0ec 60%);display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;inset:8px;border-radius:50%;background:#fff"></div>
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.05">
+            <span style="font-family:Outfit,sans-serif;font-size:10px;letter-spacing:.18em;color:#f2831f;font-weight:700">STEP</span>
+            <strong style="font-family:Outfit,sans-serif;font-size:38px;font-weight:800;color:#e07b1f">3</strong>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:28px">AIで仕事をする</h3>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">マーケティング／営業／バックオフィス／事業開発。「便利だった」で終わらせず、<strong style="color:#10333c">実際の仕事にAIを活用する。</strong></p>
+        </div>
+        <div class="step-visual" style="height:150px;border-radius:20px;background:linear-gradient(160deg,#ffffff,#eef8f5);border:1px solid #dcefea;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(16,51,60,.07);padding:14px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="display:flex;align-items:flex-end;gap:8px;height:74px">
+            <div style="flex:1;height:38%;background:#ffe0bd;border-radius:6px 6px 0 0"></div>
+            <div style="flex:1;height:58%;background:#ffc98d;border-radius:6px 6px 0 0"></div>
+            <div style="flex:1;height:78%;background:#ffa74f;border-radius:6px 6px 0 0"></div>
+            <div style="flex:1;height:100%;background:#f2831f;border-radius:6px 6px 0 0"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
+            <span style="font-size:9px;font-weight:800;color:#5c7278">マケ</span>
+            <span style="font-size:9px;font-weight:800;color:#5c7278">営業</span>
+            <span style="font-size:9px;font-weight:800;color:#5c7278">管理</span>
+            <span style="font-size:9px;font-weight:800;color:#5c7278">事業</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="width:3px;height:20px;background:linear-gradient(180deg,rgba(143,228,218,.2),rgba(143,228,218,.9));border-radius:3px"></div>
+        <div style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid rgba(143,228,218,.9)"></div>
+      </div>
+
+      <div class="g-step" style="background:rgba(255,255,255,.97);color:#10333c;border-radius:26px;padding:26px 30px;box-shadow:0 18px 44px rgba(4,48,50,.22)">
+        <div class="step-num" style="position:relative;width:92px;height:92px;border-radius:50%;background:conic-gradient(#ff5a3c 80%,#e3f0ec 80%);display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;inset:8px;border-radius:50%;background:#fff"></div>
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.05">
+            <span style="font-family:Outfit,sans-serif;font-size:10px;letter-spacing:.18em;color:#ff5a3c;font-weight:700">STEP</span>
+            <strong style="font-family:Outfit,sans-serif;font-size:38px;font-weight:800;color:#e2452c">4</strong>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:28px">AIで自動化する</h3>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">GPTs／Make／Zapier。毎回自分がAIを操作する状態から、<strong style="color:#10333c">AIに仕事を任せる状態へ。</strong></p>
+        </div>
+        <div class="step-visual" style="height:150px;border-radius:20px;background:linear-gradient(160deg,#ffffff,#eef8f5);border:1px solid #dcefea;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(16,51,60,.07);padding:14px;display:flex;flex-direction:column;justify-content:center;gap:10px">
+          <div style="display:flex;align-items:center;gap:6px">
+            <div style="width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #ff5a3c"></div>
+            <div style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#ff5a3c 0 5px,transparent 5px 10px)"></div>
+            <div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff7a5c,#ff5a3c);display:flex;align-items:center;justify-content:center"><div style="width:14px;height:14px;border-radius:50%;border:3px solid #fff"></div></div>
+            <div style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#ff5a3c 0 5px,transparent 5px 10px)"></div>
+            <div style="width:26px;height:26px;border-radius:50%;background:#ff5a3c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900">✓</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:800;color:#5c7278">
+            <span>トリガー</span><span>AI自動処理</span><span>完了</span>
+          </div>
+          <div style="background:#fff;border:1px solid #ffddcb;border-radius:10px;padding:7px 10px;font-size:10px;font-weight:800;color:#e2452c">作業時間 ▼ 70%</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center">
+        <div style="width:3px;height:20px;background:linear-gradient(180deg,rgba(143,228,218,.2),rgba(143,228,218,.9));border-radius:3px"></div>
+        <div style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid rgba(143,228,218,.9)"></div>
+      </div>
+
+      <div class="g-step" style="background:rgba(255,255,255,.97);color:#10333c;border-radius:26px;padding:26px 30px;box-shadow:0 18px 44px rgba(4,48,50,.22)">
+        <div class="step-num" style="position:relative;width:92px;height:92px;border-radius:50%;background:conic-gradient(#10333c 100%,#e3f0ec 100%);display:flex;align-items:center;justify-content:center">
+          <div style="position:absolute;inset:8px;border-radius:50%;background:#fff"></div>
+          <div style="position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.05">
+            <span style="font-family:Outfit,sans-serif;font-size:10px;letter-spacing:.18em;color:#5c8e97;font-weight:700">STEP</span>
+            <strong style="font-family:Outfit,sans-serif;font-size:38px;font-weight:800;color:#10333c">5</strong>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:28px">AIをさらに活用する</h3>
+          <p style="margin:10px 0 0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">個人利用だけでなく、チーム・組織・事業まで視野を広げる。</p>
+        </div>
+        <div class="step-visual" style="height:150px;border-radius:20px;background:linear-gradient(160deg,#ffffff,#eef8f5);border:1px solid #dcefea;box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(16,51,60,.07);padding:14px;display:flex;align-items:center;gap:14px">
+          <div style="position:relative;width:104px;height:104px;flex:none">
+            <div style="position:absolute;inset:0;border-radius:50%;border:2px solid #cfd9dc"></div>
+            <div style="position:absolute;inset:18px;border-radius:50%;border:2px solid #5c8e97"></div>
+            <div style="position:absolute;inset:36px;border-radius:50%;background:#10333c"></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px">
+            <span style="display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800"><span style="width:9px;height:9px;border-radius:50%;background:#10333c"></span>個人</span>
+            <span style="display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800"><span style="width:9px;height:9px;border-radius:50%;background:#5c8e97"></span>チーム</span>
+            <span style="display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800"><span style="width:9px;height:9px;border-radius:50%;background:#cfd9dc"></span>組織・事業</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="wrap w-1000" style="margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:14px">
+    <div style="position:relative;width:88px;height:88px">
+      <div style="position:absolute;inset:0;border-radius:50%;border:2px solid rgba(143,228,218,.35)"></div>
+      <div style="position:absolute;inset:14px;border-radius:50%;border:2px solid rgba(143,228,218,.6)"></div>
+      <div style="position:absolute;inset:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center">
+        <span style="font-family:Outfit,sans-serif;font-size:11px;font-weight:800;color:#0b8f86">GOAL</span>
+      </div>
+    </div>
+    <p style="margin:0;text-align:center;font-size:17px;font-weight:900;color:#fff">この5STEPの先に、「AIを使える自分」があります。</p>
+  </div>
+</section>
+
+<section data-screen-label="05 BeforeAfter" style="padding:104px 24px;background:#fff">
+  <div class="wrap w-1000">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#00a99d;font-weight:700">BEFORE → AFTER</p>
+    <h2 style="margin-top:14px;text-align:center">学ぶ前と、学んだ後。</h2>
+    <div class="g-ba" style="margin-top:48px">
+      <div style="background:#f3f5f6;border-radius:26px;padding:clamp(22px,5vw,36px)">
+        <p style="margin:0;font-size:13px;font-weight:900;letter-spacing:.1em;color:#93a5aa">BEFORE</p>
+        <h3 style="margin:8px 0 22px;font-size:22px;color:#5c7278">このプログラムを学ぶ前</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0;font-size:16px;font-weight:700;color:#6b8288">「ChatGPTしか知らない」</p>
+          <p style="margin:0;font-size:16px;font-weight:700;color:#6b8288">「何を使えばいいかわからない」</p>
+          <p style="margin:0;font-size:16px;font-weight:700;color:#6b8288">「AIが怖い」</p>
+          <p style="margin:0;font-size:16px;font-weight:700;color:#6b8288">「情報が多すぎる」</p>
+          <p style="margin:0;font-size:16px;font-weight:700;color:#6b8288">「仕事にどう活かすかわからない」</p>
+          <p style="margin:0;font-size:16px;font-weight:700;color:#6b8288">「自動化なんて自分には無理」</p>
+        </div>
+        <div style="margin-top:26px;padding-top:22px;border-top:1px dashed #cfd8da;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:52px;font-size:11px;font-weight:800;color:#93a5aa">理解</span><div style="flex:1;height:8px;border-radius:4px;background:#e2e7e8"><div style="width:22%;height:100%;border-radius:4px;background:#a6b7bb"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:52px;font-size:11px;font-weight:800;color:#93a5aa">選択</span><div style="flex:1;height:8px;border-radius:4px;background:#e2e7e8"><div style="width:14%;height:100%;border-radius:4px;background:#a6b7bb"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:52px;font-size:11px;font-weight:800;color:#93a5aa">実務</span><div style="flex:1;height:8px;border-radius:4px;background:#e2e7e8"><div style="width:10%;height:100%;border-radius:4px;background:#a6b7bb"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:52px;font-size:11px;font-weight:800;color:#93a5aa">自動化</span><div style="flex:1;height:8px;border-radius:4px;background:#e2e7e8"><div style="width:5%;height:100%;border-radius:4px;background:#a6b7bb"></div></div></div>
+        </div>
+      </div>
+      <div class="ba-arrow" style="display:flex;justify-content:center;align-items:center">
+        <div style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#00a99d,#0b8f86);box-shadow:0 10px 24px rgba(0,169,157,.32);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900">→</div>
+      </div>
+      <div style="background:linear-gradient(160deg,#eefaf6,#e2f5f2);border:1px solid #cbe9e3;border-radius:26px;padding:clamp(22px,5vw,36px)">
+        <p style="margin:0;font-size:13px;font-weight:900;letter-spacing:.1em;color:#0b8f86">AFTER</p>
+        <h3 style="margin:8px 0 22px;font-size:22px">学んだ後</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <p style="margin:0;font-size:16px;font-weight:700">「AIの基本がわかる」</p>
+          <p style="margin:0;font-size:16px;font-weight:700">「目的によってAIを選べる」</p>
+          <p style="margin:0;font-size:16px;font-weight:700">「仕事でAIを使える」</p>
+          <p style="margin:0;font-size:16px;font-weight:700">「画像・動画AIも理解できる」</p>
+          <p style="margin:0;font-size:16px;font-weight:700">「GPTsや自動化の考え方がわかる」</p>
+          <p style="margin:0;font-size:16px;font-weight:700">「AIを自分の武器として活用できる」</p>
+        </div>
+        <div style="margin-top:26px;padding-top:22px;border-top:1px dashed #a9d8cf;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:52px;font-size:11px;font-weight:800;color:#0b8f86">理解</span><div style="flex:1;height:8px;border-radius:4px;background:#d3ece7"><div style="width:92%;height:100%;border-radius:4px;background:linear-gradient(90deg,#00a99d,#0b8f86)"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:52px;font-size:11px;font-weight:800;color:#0b8f86">選択</span><div style="flex:1;height:8px;border-radius:4px;background:#d3ece7"><div style="width:86%;height:100%;border-radius:4px;background:linear-gradient(90deg,#00a99d,#0b8f86)"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:52px;font-size:11px;font-weight:800;color:#0b8f86">実務</span><div style="flex:1;height:8px;border-radius:4px;background:#d3ece7"><div style="width:78%;height:100%;border-radius:4px;background:linear-gradient(90deg,#00a99d,#0b8f86)"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:52px;font-size:11px;font-weight:800;color:#0b8f86">自動化</span><div style="flex:1;height:8px;border-radius:4px;background:#d3ece7"><div style="width:70%;height:100%;border-radius:4px;background:linear-gradient(90deg,#00a99d,#0b8f86)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="05a 活用シーン" style="padding:104px 24px;background:linear-gradient(180deg,#ffffff,#fff6ef)">
+  <div class="wrap w-1000">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#ff7a3d;font-weight:700">EVERY DAY</p>
+    <h2 style="margin-top:14px;text-align:center">朝の献立から、会議の資料まで。</h2>
+    <p style="margin:18px 0 0;text-align:center;font-size:17px;line-height:1.9;font-weight:500;color:#3c5c64">AIは、仕事の道具ではなく、毎日の道具です。<br>仕事、暮らし、学び、趣味。どの場面でも使える状態を目指します。</p>
+    <div class="g4" style="margin-top:48px">
+      <div style="background:#fff;border:1px solid #e3f0ec;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="height:132px;background:linear-gradient(150deg,#0b8f86,#075e66);display:flex;align-items:center;justify-content:center">
+          <div style="width:88px">
+            <div style="height:54px;background:#fff;border-radius:8px;box-shadow:0 10px 22px rgba(3,40,42,.35);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding:9px">
+              <span style="width:8px;height:40%;background:#cbe9e3;border-radius:2px 2px 0 0"></span>
+              <span style="width:8px;height:68%;background:#3fb9ac;border-radius:2px 2px 0 0"></span>
+              <span style="width:8px;height:92%;background:#ff8a3d;border-radius:2px 2px 0 0"></span>
+            </div>
+            <div style="margin:0 auto;width:70%;height:6px;background:rgba(255,255,255,.55);border-radius:0 0 6px 6px"></div>
+          </div>
+        </div>
+        <div style="padding:22px 24px 26px">
+          <h3 style="font-size:18px">仕事</h3>
+          <p style="margin:8px 0 0;font-size:13px;line-height:1.85;font-weight:500;color:#3c5c64">資料づくり、メール、企画、分析、営業準備、事務作業の自動化。</p>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #e3f0ec;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="height:132px;background:linear-gradient(150deg,#ffc36b,#ff8a3d);display:flex;align-items:center;justify-content:center">
+          <div style="position:relative;width:84px;display:flex;flex-direction:column;align-items:center">
+            <div style="width:0;height:0;border-left:42px solid transparent;border-right:42px solid transparent;border-bottom:26px solid #fff"></div>
+            <div style="width:64px;height:44px;background:#fff;border-radius:0 0 10px 10px;box-shadow:0 10px 22px rgba(120,55,10,.28);display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 12px">
+              <span style="height:5px;border-radius:3px;background:#ffd9b3"></span>
+              <span style="height:5px;border-radius:3px;background:#ff8a3d;width:75%"></span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:22px 24px 26px">
+          <h3 style="font-size:18px">暮らし</h3>
+          <p style="margin:8px 0 0;font-size:13px;line-height:1.85;font-weight:500;color:#3c5c64">献立、買い物リスト、旅行の計画、手続きの下書き、家計の整理。</p>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #e3f0ec;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="height:132px;background:linear-gradient(150deg,#10333c,#0b4d55);display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+            <div style="width:26px;height:26px;border-radius:50%;background:#ffc36b;margin-bottom:4px"></div>
+            <span style="width:74px;height:9px;border-radius:3px;background:#fff"></span>
+            <span style="width:62px;height:9px;border-radius:3px;background:#5fcfc4"></span>
+            <span style="width:50px;height:9px;border-radius:3px;background:rgba(255,255,255,.4)"></span>
+          </div>
+        </div>
+        <div style="padding:22px 24px 26px">
+          <h3 style="font-size:18px">学び</h3>
+          <p style="margin:8px 0 0;font-size:13px;line-height:1.85;font-weight:500;color:#3c5c64">語学、資格の勉強、長文の要約。いつでも質問できる相談相手に。</p>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #e3f0ec;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="height:132px;background:linear-gradient(150deg,#ff8f74,#ff5a3c);display:flex;align-items:center;justify-content:center">
+          <div style="position:relative;width:86px;height:60px;background:#fff;border-radius:12px;box-shadow:0 10px 22px rgba(120,30,15,.3);display:flex;align-items:center;justify-content:center">
+            <div style="width:30px;height:30px;border-radius:50%;border:4px solid #ff5a3c"></div>
+            <span style="position:absolute;top:-8px;left:16px;width:22px;height:10px;border-radius:4px 4px 0 0;background:#fff"></span>
+            <span style="position:absolute;right:9px;top:9px;width:7px;height:7px;border-radius:50%;background:#ffc36b"></span>
+          </div>
+        </div>
+        <div style="padding:22px 24px 26px">
+          <h3 style="font-size:18px">趣味・創作</h3>
+          <p style="margin:8px 0 0;font-size:13px;line-height:1.85;font-weight:500;color:#3c5c64">画像や動画づくり、写真の加工、文章の推敲まで。アイデア出しや作品づくりに。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="05b 学習の進め方" style="padding:96px 24px;background:linear-gradient(180deg,#ffffff,#f6fbfa)">
+  <div class="wrap w-1000">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#00a99d;font-weight:700">HOW TO LEARN</p>
+    <h2 style="margin-top:14px;text-align:center;font-size:clamp(24px,4vw,36px)">学習の進め方は、3つだけ。</h2>
+    <div class="g3" style="margin-top:44px">
+      <div style="background:#fff;border:1px solid #e3f0ec;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="position:relative;height:180px;background:linear-gradient(160deg,#eefaf6,#dff2ee);display:flex;align-items:center;justify-content:center">
+          <div style="width:70%;background:#fff;border-radius:14px;box-shadow:0 12px 26px rgba(16,51,60,.14);padding:14px">
+            <div style="height:56px;border-radius:10px;background:linear-gradient(135deg,#0b8f86,#00a99d);display:flex;align-items:center;justify-content:center">
+              <div style="width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:15px solid #fff;margin-left:4px"></div>
+            </div>
+            <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px">
+              <span style="height:6px;border-radius:3px;background:#0b8f86;width:100%"></span>
+              <span style="height:6px;border-radius:3px;background:#cbe9e3;width:82%"></span>
+              <span style="height:6px;border-radius:3px;background:#e3f0ec;width:60%"></span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:24px 26px 28px">
+          <span style="font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;font-weight:800;color:#00a99d">01</span>
+          <h3 style="margin:8px 0 0;font-size:20px">順番に見る</h3>
+          <p style="margin:10px 0 0;font-size:14px;line-height:1.9;font-weight:500;color:#3c5c64">STEP1から順に。何から学ぶか迷う時間はもう必要ありません。</p>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #e3f0ec;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="position:relative;height:180px;background:linear-gradient(160deg,#fff6ec,#ffe4cd);display:flex;align-items:center;justify-content:center">
+          <div style="position:relative;width:74%;display:flex;flex-direction:column;gap:9px">
+            <div style="align-self:flex-start;background:#fff;border-radius:12px 12px 12px 3px;padding:9px 12px;font-size:11px;font-weight:700;color:#7a4a1c;box-shadow:0 8px 18px rgba(150,80,20,.14)">献立を考えて</div>
+            <div style="align-self:flex-end;background:linear-gradient(135deg,#ff9f43,#ff7a3d);color:#fff;border-radius:12px 12px 3px 12px;padding:9px 12px;font-size:11px;font-weight:700;box-shadow:0 8px 18px rgba(255,122,61,.28)">3日分の献立と買い物リストです</div>
+            <div style="align-self:flex-start;display:flex;gap:5px;padding-left:6px">
+              <span style="width:6px;height:6px;border-radius:50%;background:#ffa74f"></span>
+              <span style="width:6px;height:6px;border-radius:50%;background:#ffc98d"></span>
+              <span style="width:6px;height:6px;border-radius:50%;background:#ffe0bd"></span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:24px 26px 28px">
+          <span style="font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;font-weight:800;color:#f2831f">02</span>
+          <h3 style="margin:8px 0 0;font-size:20px">その場で試す</h3>
+          <p style="margin:10px 0 0;font-size:14px;line-height:1.9;font-weight:500;color:#3c5c64">見たらすぐ手を動かす。テンプレートをそのまま使えます。</p>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #e3f0ec;border-radius:24px;overflow:hidden;box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="position:relative;height:180px;background:linear-gradient(160deg,#e9f1f3,#d5e3e8);display:flex;align-items:center;justify-content:center;gap:10px">
+          <div style="width:62px;height:78px;background:#fff;border-radius:12px;box-shadow:0 10px 22px rgba(16,51,60,.14);display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 12px">
+            <span style="height:5px;border-radius:3px;background:#10333c"></span>
+            <span style="height:5px;border-radius:3px;background:#cfd9dc"></span>
+            <span style="height:5px;border-radius:3px;background:#cfd9dc;width:70%"></span>
+          </div>
+          <div style="width:62px;height:98px;background:#fff;border-radius:12px;box-shadow:0 12px 26px rgba(16,51,60,.18);display:flex;align-items:flex-end;justify-content:center;gap:4px;padding:12px">
+            <span style="width:9px;height:34%;background:#cfd9dc;border-radius:3px 3px 0 0"></span>
+            <span style="width:9px;height:62%;background:#5c8e97;border-radius:3px 3px 0 0"></span>
+            <span style="width:9px;height:88%;background:#10333c;border-radius:3px 3px 0 0"></span>
+          </div>
+          <div style="width:62px;height:78px;background:#fff;border-radius:12px;box-shadow:0 10px 22px rgba(16,51,60,.14);display:flex;align-items:center;justify-content:center">
+            <div style="width:30px;height:30px;border-radius:50%;border:3px solid #10333c;border-right-color:#cfd9dc"></div>
+          </div>
+        </div>
+        <div style="padding:24px 26px 28px">
+          <span style="font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;font-weight:800;color:#10333c">03</span>
+          <h3 style="margin:8px 0 0;font-size:20px">毎日に入れる</h3>
+          <p style="margin:10px 0 0;font-size:14px;line-height:1.9;font-weight:500;color:#3c5c64">仕事だけでなく、暮らしや趣味の場面にもAIを任せていきます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="06 18コンテンツ" id="contents" style="padding:104px 24px;background:#f6fbfa">
+  <div class="wrap w-1000">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#00a99d;font-weight:700">CURRICULUM</p>
+    <h2 style="margin-top:14px;text-align:center">5STEPの中身、全18講座</h2>
+    <p style="margin:16px 0 0;text-align:center;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">18講座の中は、<strong style="color:#0b8f86">260レッスン</strong>に細分化。<strong style="color:#0b8f86">1レッスン5〜10分</strong>なので、通勤や休憩の隙間時間だけで進められます。</p>
+    <div style="margin-top:48px;display:flex;flex-direction:column;gap:20px">
+      <div style="background:#fff;border-radius:24px;padding:clamp(20px,4vw,32px) clamp(18px,4.5vw,36px);box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #e3f0ec">
+          <span style="background:#0b8f86;color:#fff;font-family:Outfit,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;padding:7px 14px;border-radius:999px;white-space:nowrap">STEP 1</span>
+          <strong style="font-size:20px;font-weight:900">AIを知る</strong>
+          <span style="margin-left:auto;display:flex;align-items:baseline;gap:4px;color:#7b969d;white-space:nowrap"><strong style="font-family:Outfit,sans-serif;font-size:20px;font-weight:800;color:#0b8f86">3</strong><span style="font-size:12px;font-weight:700">講座・19レッスン</span></span>
+        </div>
+        <div class="g3" style="margin-top:22px">
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">01</span><span style="font-size:15px;font-weight:700;line-height:1.6">生成AIファーストインプレッション</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">02</span><span style="font-size:15px;font-weight:700;line-height:1.6">AI倫理・セキュリティ基礎</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">03</span><span style="font-size:15px;font-weight:700;line-height:1.6">プロンプトエンジニアリング</span></div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:24px;padding:clamp(20px,4vw,32px) clamp(18px,4.5vw,36px);box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #e3f0ec">
+          <span style="background:#0b8f86;color:#fff;font-family:Outfit,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;padding:7px 14px;border-radius:999px;white-space:nowrap">STEP 2</span>
+          <strong style="font-size:20px;font-weight:900">AIツールを使う</strong>
+          <span style="margin-left:auto;display:flex;align-items:baseline;gap:4px;color:#7b969d;white-space:nowrap"><strong style="font-family:Outfit,sans-serif;font-size:20px;font-weight:800;color:#0b8f86">6</strong><span style="font-size:12px;font-weight:700">講座・112レッスン</span></span>
+        </div>
+        <div class="g3" style="margin-top:22px">
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">04</span><span style="font-size:15px;font-weight:700;line-height:1.6">ChatGPT 基礎マスター</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">05</span><span style="font-size:15px;font-weight:700;line-height:1.6">Gemini 基礎マスター</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">06</span><span style="font-size:15px;font-weight:700;line-height:1.6">Claude 基礎マスター</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">07</span><span style="font-size:15px;font-weight:700;line-height:1.6">画像生成AI 基礎マスター</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">08</span><span style="font-size:15px;font-weight:700;line-height:1.6">動画AIツール基礎</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">09</span><span style="font-size:15px;font-weight:700;line-height:1.6">特化型AIツール基礎</span></div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:24px;padding:clamp(20px,4vw,32px) clamp(18px,4.5vw,36px);box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #e3f0ec">
+          <span style="background:#0b8f86;color:#fff;font-family:Outfit,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;padding:7px 14px;border-radius:999px;white-space:nowrap">STEP 3</span>
+          <strong style="font-size:20px;font-weight:900">AIで仕事をする</strong>
+          <span style="margin-left:auto;display:flex;align-items:baseline;gap:4px;color:#7b969d;white-space:nowrap"><strong style="font-family:Outfit,sans-serif;font-size:20px;font-weight:800;color:#0b8f86">4</strong><span style="font-size:12px;font-weight:700">講座・67レッスン</span></span>
+        </div>
+        <div class="g3" style="margin-top:22px">
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">10</span><span style="font-size:15px;font-weight:700;line-height:1.6">AIコンテンツマーケティング</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">11</span><span style="font-size:15px;font-weight:700;line-height:1.6">AIセールスDX</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">12</span><span style="font-size:15px;font-weight:700;line-height:1.6">バックオフィスAI</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">13</span><span style="font-size:15px;font-weight:700;line-height:1.6">AI事業開発</span></div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:24px;padding:clamp(20px,4vw,32px) clamp(18px,4.5vw,36px);box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #e3f0ec">
+          <span style="background:#0b8f86;color:#fff;font-family:Outfit,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;padding:7px 14px;border-radius:999px;white-space:nowrap">STEP 4</span>
+          <strong style="font-size:20px;font-weight:900">AIで自動化する</strong>
+          <span style="margin-left:auto;display:flex;align-items:baseline;gap:4px;color:#7b969d;white-space:nowrap"><strong style="font-family:Outfit,sans-serif;font-size:20px;font-weight:800;color:#0b8f86">2</strong><span style="font-size:12px;font-weight:700">講座・27レッスン</span></span>
+        </div>
+        <div class="g3" style="margin-top:22px">
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">14</span><span style="font-size:15px;font-weight:700;line-height:1.6">GPTsボット構築</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">15</span><span style="font-size:15px;font-weight:700;line-height:1.6">Zapier / Make AI自動化</span></div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:24px;padding:clamp(20px,4vw,32px) clamp(18px,4.5vw,36px);box-shadow:0 14px 34px rgba(16,51,60,.07)">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid #e3f0ec">
+          <span style="background:#0b8f86;color:#fff;font-family:Outfit,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;padding:7px 14px;border-radius:999px;white-space:nowrap">STEP 5</span>
+          <strong style="font-size:20px;font-weight:900">AIをさらに活用する</strong>
+          <span style="margin-left:auto;display:flex;align-items:baseline;gap:4px;color:#7b969d;white-space:nowrap"><strong style="font-family:Outfit,sans-serif;font-size:20px;font-weight:800;color:#0b8f86">3</strong><span style="font-size:12px;font-weight:700">講座・35レッスン</span></span>
+        </div>
+        <div class="g3" style="margin-top:22px">
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">16</span><span style="font-size:15px;font-weight:700;line-height:1.6">AI時代のチームマネジメント</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">17</span><span style="font-size:15px;font-weight:700;line-height:1.6">AI導入戦略</span></div>
+          <div style="display:flex;gap:12px;align-items:baseline"><span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#00a99d">18</span><span style="font-size:15px;font-weight:700;line-height:1.6">AI企業変革ロードマップ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="06b ボリューム" style="padding:104px 24px;background:#10333c;color:#fff">
+  <div style="position:absolute;right:-140px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,169,157,.28),rgba(0,169,157,0))"></div>
+  <div class="wrap w-1000" style="position:relative">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#8fe4da;font-weight:700">VOLUME</p>
+    <h2 style="margin-top:14px;text-align:center">18講座の中身は、260レッスン。</h2>
+    <p style="margin:18px 0 0;text-align:center;font-size:17px;line-height:1.9;font-weight:500;opacity:.86">動画総時間は100時間超。それを1レッスン5〜10分に分解しているので、<br>まとまった時間がなくても進められます。</p>
+    <div class="g3" style="margin-top:52px">
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(143,228,218,.25);border-radius:24px;padding:32px">
+        <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">
+          <strong class="display-4">260</strong>
+          <span style="font-size:16px;font-weight:900">レッスン</span>
+        </div>
+        <div style="margin-top:18px;display:grid;grid-template-columns:repeat(10,1fr);gap:5px">
+          <span style="height:9px;border-radius:2px;background:#8fe4da"></span><span style="height:9px;border-radius:2px;background:#8fe4da"></span><span style="height:9px;border-radius:2px;background:#8fe4da"></span><span style="height:9px;border-radius:2px;background:#5fcfc4"></span><span style="height:9px;border-radius:2px;background:#5fcfc4"></span><span style="height:9px;border-radius:2px;background:#5fcfc4"></span><span style="height:9px;border-radius:2px;background:#3fb9ac"></span><span style="height:9px;border-radius:2px;background:#3fb9ac"></span><span style="height:9px;border-radius:2px;background:rgba(143,228,218,.35)"></span><span style="height:9px;border-radius:2px;background:rgba(143,228,218,.35)"></span>
+        </div>
+        <p style="margin:16px 0 0;font-size:14px;line-height:1.85;font-weight:500;opacity:.82">18講座を、実務で使える単位まで細かく分解しています。</p>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(143,228,218,.25);border-radius:24px;padding:32px">
+        <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">
+          <strong class="display-4">100</strong>
+          <span style="font-size:16px;font-weight:900">時間超の動画</span>
+        </div>
+        <div style="margin-top:18px;position:relative;width:96px;height:96px;border-radius:50%;background:conic-gradient(#8fe4da 0 78%,rgba(255,255,255,.14) 78%)">
+          <div style="position:absolute;inset:13px;border-radius:50%;background:#10333c;display:flex;align-items:center;justify-content:center">
+            <span style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;color:#8fe4da">100h+</span>
+          </div>
+        </div>
+        <p style="margin:16px 0 0;font-size:14px;line-height:1.85;font-weight:500;opacity:.82">基礎からツール、実務、自動化まで。断片ではなく体系です。</p>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(143,228,218,.25);border-radius:24px;padding:32px">
+        <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">
+          <strong class="display-4">5-10</strong>
+          <span style="font-size:16px;font-weight:900">分／レッスン</span>
+        </div>
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:64px;font-size:11px;font-weight:800;color:#8fe4da">通勤中</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14)"><div style="width:55%;height:100%;border-radius:4px;background:#8fe4da"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:64px;font-size:11px;font-weight:800;color:#8fe4da">昼休み</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14)"><div style="width:72%;height:100%;border-radius:4px;background:#5fcfc4"></div></div></div>
+          <div style="display:flex;align-items:center;gap:10px"><span style="width:64px;font-size:11px;font-weight:800;color:#8fe4da">寝る前</span><div style="flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.14)"><div style="width:40%;height:100%;border-radius:4px;background:#3fb9ac"></div></div></div>
+        </div>
+        <p style="margin:16px 0 0;font-size:14px;line-height:1.85;font-weight:500;opacity:.82">隙間時間だけで、1日1〜2レッスンずつ進められます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="07 古くないの" style="padding:104px 24px;background:#fff">
+  <div class="wrap w-900" style="text-align:center">
+    <p style="margin:0;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#00a99d;font-weight:700">WHY IT LASTS</p>
+    <h2 style="margin-top:14px;font-size:clamp(24px,4vw,38px)">AIは毎日のように進化します。<br>だからこそ、</h2>
+    <p style="margin:24px 0 0;font-size:17px;line-height:2;font-weight:500;color:#3c5c64">「最新ツールを全部覚える」ことを目的にはしていません。<br>本プログラムで身につけるのは、</p>
+    <p style="margin:20px 0 0;font-size:clamp(19px,3vw,24px);font-weight:900;line-height:1.7;color:#0b8f86">AIを理解し、選び、使い、自分の毎日に取り入れるための土台。</p>
+    <div style="margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px">
+      <div style="width:min(46%,320px);background:#0b8f86;color:#fff;border-radius:14px;padding:16px;font-size:15px;font-weight:900">「どこに取り入れるのか」</div>
+      <div style="width:min(62%,420px);background:#3fb9ac;color:#fff;border-radius:14px;padding:16px;font-size:15px;font-weight:900">「どう使い分けるのか」</div>
+      <div style="width:min(78%,520px);background:#8fd8cf;color:#0b4d55;border-radius:14px;padding:16px;font-size:15px;font-weight:900">「どう指示するのか」</div>
+      <div style="width:100%;background:#d3ece7;color:#0b4d55;border-radius:14px;padding:16px;font-size:15px;font-weight:900">「何ができるのか」</div>
+      <div style="width:100%;border-top:2px solid #0b8f86;padding-top:10px;font-family:Outfit,sans-serif;font-size:11px;letter-spacing:.2em;color:#0b8f86;font-weight:700">FOUNDATION</div>
+    </div>
+    <p style="margin:26px 0 0;font-size:15px;line-height:1.9;color:#7b969d;font-weight:500">AIが進化しても、この基本的な考え方は必要です。</p>
+    <div style="margin-top:40px;background:linear-gradient(135deg,#10333c,#0b4d55);border-radius:26px;padding:clamp(24px,5vw,44px);color:#fff">
+      <p style="margin:0;font-size:clamp(20px,3.5vw,32px);font-weight:900;line-height:1.55">最新情報を追い続けるためではなく、<br><span style="color:#8fe4da">AIを使える自分になるための</span>プログラムです。</p>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="08-09 おすすめ" style="padding:104px 24px;background:#f6fbfa">
+  <div class="wrap w-1000 g-reco">
+    <div style="background:#fff;border-radius:26px;padding:clamp(22px,4.5vw,40px);box-shadow:0 16px 40px rgba(16,51,60,.08)">
+      <p style="margin:0;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.2em;color:#00a99d;font-weight:700">RECOMMENDED</p>
+      <h2 style="margin:12px 0 26px;font-size:clamp(22px,3.5vw,28px)">特におすすめなのは、</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">AIをこれから本格的に学びたい</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">ChatGPTを少し触った程度</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">AIについて体系的に学んだことがない</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">仕事をもっと効率化したい</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">新しいスキルを身につけたい</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">AIに置いていかれたくない</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">YouTubeで断片的に学ぶことに疲れた</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">何から始めればいいかわからない</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#00a99d;font-weight:900">◎</span><span style="font-size:16px;font-weight:700;line-height:1.7">ITやプログラミングには詳しくない</span></div>
+      </div>
+      <p style="margin:24px 0 0;font-size:15px;font-weight:700;color:#7b969d">という方です。</p>
+    </div>
+    <div style="background:#eef2f3;border-radius:26px;padding:clamp(22px,4.5vw,40px)">
+      <p style="margin:0;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.2em;color:#7b969d;font-weight:700">NOT FOR</p>
+      <h2 style="margin:12px 0 26px;font-size:clamp(20px,3vw,26px);color:#5c7278">逆におすすめしない方</h2>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#a6b7bb;font-weight:900">−</span><span style="font-size:15px;font-weight:700;line-height:1.7;color:#5c7278">最新AIを毎日追いかけている</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#a6b7bb;font-weight:900">−</span><span style="font-size:15px;font-weight:700;line-height:1.7;color:#5c7278">AIエンジニアとして専門知識がある</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#a6b7bb;font-weight:900">−</span><span style="font-size:15px;font-weight:700;line-height:1.7;color:#5c7278">GPTsや自動化をすでに高度に使っている</span></div>
+        <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;color:#a6b7bb;font-weight:900">−</span><span style="font-size:15px;font-weight:700;line-height:1.7;color:#5c7278">AI開発そのものを学びたい</span></div>
+      </div>
+      <p style="margin:22px 0 0;font-size:14px;line-height:1.9;font-weight:500;color:#6b8288">という方には、基礎的に感じる部分があります。</p>
+      <div style="margin:24px 0 0;background:#fff;border-radius:18px;padding:24px">
+        <p style="margin:0;font-size:15px;line-height:1.9;font-weight:700">本プログラムは「AIの専門家になるため」ではなく、<span style="color:#0b8f86">普通の人がAIを使えるようになるため</span>のプログラムです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="10 診断" style="padding:96px 24px;background:linear-gradient(135deg,#eefaf6,#e4f2f7)">
+  <div class="wrap w-1000 g-diag" style="background:#fff;border-radius:30px;padding:clamp(24px,6vw,52px);box-shadow:0 20px 50px rgba(16,51,60,.10)">
+    <div>
+      <p style="margin:0;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.2em;color:#00a99d;font-weight:700">3分でわかる</p>
+      <h2 style="margin:12px 0 0;font-size:clamp(28px,4.5vw,40px);line-height:1.35">あなたは今、<br>どのレベル？</h2>
+      <p style="margin:20px 0 0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">全12問で、AI活用力を4つの軸から診断できます。</p>
+      <a href="https://info.career-design.co.jp/p/QPAw2ZqKhlAf" style="margin-top:28px;display:inline-flex;align-items:center;gap:10px;background:#0b8f86;color:#fff;padding:18px 34px;border-radius:999px;font-weight:900;font-size:17px;box-shadow:0 12px 28px rgba(11,143,134,.28)">無料でAI活用力を診断する →</a>
+    </div>
+    <div class="g-stat">
+      <div class="span-all" style="display:flex;flex-wrap:wrap;align-items:center;gap:24px;background:#f4fbf9;border:1px solid #dcefea;border-radius:20px;padding:22px 24px">
+        <div style="position:relative;width:96px;height:96px;flex:none;border-radius:50%;background:conic-gradient(#0b8f86 0 25%,#00a99d 25% 50%,#5fcfc4 50% 75%,#c9f7ef 75% 100%)">
+          <div style="position:absolute;inset:14px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1">
+            <strong style="font-family:Outfit,sans-serif;font-size:26px;font-weight:800;color:#0b8f86">12</strong>
+            <span style="font-size:10px;font-weight:700;color:#7b969d">問</span>
+          </div>
+        </div>
+        <p style="margin:0;font-size:15px;line-height:1.9;font-weight:700;flex:1 1 200px">4つの軸をスコア化して、今のあなたのAI活用レベルを可視化します。</p>
+      </div>
+      <div style="background:#f4fbf9;border:1px solid #dcefea;border-radius:18px;padding:26px 20px"><span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:800;color:#00a99d">01</span><p style="margin:6px 0 0;font-size:16px;font-weight:900">AI理解力</p></div>
+      <div style="background:#f4fbf9;border:1px solid #dcefea;border-radius:18px;padding:26px 20px"><span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:800;color:#00a99d">02</span><p style="margin:6px 0 0;font-size:16px;font-weight:900">AI操作力</p></div>
+      <div style="background:#f4fbf9;border:1px solid #dcefea;border-radius:18px;padding:26px 20px"><span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:800;color:#00a99d">03</span><p style="margin:6px 0 0;font-size:16px;font-weight:900">AI実務活用力</p></div>
+      <div style="background:#f4fbf9;border:1px solid #dcefea;border-radius:18px;padding:26px 20px"><span style="font-family:Outfit,sans-serif;font-size:12px;font-weight:800;color:#00a99d">04</span><p style="margin:6px 0 0;font-size:16px;font-weight:900">AI自動化力</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="11-14 価格" id="price" style="padding:110px 24px;background:#10333c;color:#fff">
+  <div class="wrap w-1000">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#8fe4da;font-weight:700">PRICE</p>
+    <h2 style="margin-top:14px;text-align:center">なぜ、39,800円なのか。</h2>
+    <div class="g2" style="margin-top:44px">
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(143,228,218,.22);border-radius:24px;padding:clamp(22px,5vw,36px)">
+        <p style="margin:0;font-size:14px;font-weight:700;color:#8fe4da">本来は198,000円相当の内容として設計</p>
+        <p style="margin:14px 0 0;font-size:16px;line-height:1.95;font-weight:500;opacity:.86">AIの基礎だけではありません。ChatGPT・Gemini・Claudeから、画像、動画、マーケティング、営業、バックオフィス、GPTs、AI自動化まで。<strong style="color:#fff">全18講座・260レッスン、動画総時間100時間超</strong>を体系的に学べる内容です。</p>
+      </div>
+      <div style="background:rgba(255,255,255,.06);border:1px solid rgba(143,228,218,.22);border-radius:24px;padding:clamp(22px,5vw,36px)">
+        <p style="margin:0;font-size:14px;font-weight:700;color:#8fe4da">ただし今回は、第1期募集です</p>
+        <p style="margin:14px 0 0;font-size:16px;line-height:1.95;font-weight:500;opacity:.86">今後さらに受講者の声・活用事例を増やし、プログラムの価値を高めていくため、今回に限り<strong style="color:#fff">第1期リリース価格</strong>としてご提供します。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;background:#fff;color:#10333c;border-radius:30px;padding:clamp(24px,6vw,52px);text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28)">
+      <p style="margin:0;font-size:16px;font-weight:700;color:#7b969d;text-decoration:line-through">本来198,000円相当として設計</p>
+      <p style="margin:14px 0 0;font-size:20px;color:#00a99d">↓</p>
+      <p style="margin:14px 0 0;font-size:17px;font-weight:900;color:#ff5a3c">第1期リリース価格</p>
+      <div style="margin-top:10px;display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap">
+        <strong class="display-1">39,800</strong>
+        <span style="font-size:clamp(18px,2.5vw,28px);font-weight:900">円（税込）</span>
+      </div>
+      <a href="https://info.career-design.co.jp/p/aOalUfigFR77" style="margin-top:32px;display:inline-flex;flex-direction:column;align-items:center;gap:3px;background:linear-gradient(135deg,#ff8a3d,#ff5a3c);color:#fff;padding:24px 44px;border-radius:999px;font-weight:900;font-size:clamp(17px,2.4vw,22px);box-shadow:0 16px 38px rgba(255,90,60,.34);max-width:100%">
+        <span>第1期限定価格で受講する</span>
+        <span style="font-size:12px;font-weight:500;opacity:.9">全18講座・260レッスン・特典つき</span>
+      </a>
+      <p style="margin:20px 0 0;font-size:13px;color:#7b969d">※第1期募集終了後は価格を変更する場合があります。</p>
+      <div class="g2" style="margin:38px 0 0;padding-top:34px;border-top:1px solid #e3f0ec;text-align:left">
+        <div>
+          <p style="margin:0;font-size:15px;font-weight:900">260レッスン・100時間超で39,800円</p>
+          <p style="margin:10px 0 0;font-size:15px;line-height:1.9;font-weight:500;color:#3c5c64">1レッスンあたりにすると、<strong style="color:#0b8f86;font-size:19px">約153円。</strong>動画1時間あたりでも約398円です。YouTubeやSNSを何時間も探し回る時間を減らし、必要な内容を順番通り学べるように設計しています。</p>
+        </div>
+        <div style="background:#f4fbf9;border-radius:18px;padding:26px">
+          <p style="margin:0;font-size:13px;font-weight:700;color:#7b969d">あなたが本当に購入しているもの</p>
+          <p style="margin:8px 0 0;font-size:15px;line-height:1.8;font-weight:500;color:#3c5c64">動画18本ではありません。</p>
+          <p style="margin:8px 0 0;font-size:21px;font-weight:900;line-height:1.6">「AIを学ぶ順番が決まっている環境」です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="15 特典" style="padding:104px 24px;background:linear-gradient(150deg,#1a2b33,#0d3a41)">
+  <div style="position:absolute;left:-120px;bottom:-140px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,163,71,.22),rgba(255,163,71,0))"></div>
+  <div class="wrap w-1000" style="position:relative">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#ffb45f;font-weight:700">BONUS</p>
+    <h2 style="margin-top:14px;text-align:center;color:#fff">第1期参加特典、4つ。</h2>
+    <p style="margin:16px 0 0;text-align:center;font-size:16px;line-height:1.9;font-weight:500;color:rgba(255,255,255,.78)">学びはじめのハードルを下げるための、実務用ツールをご用意しました。（AI活用力診断はどなたでも無料でご利用いただけます）</p>
+    <div class="g-bento" style="margin-top:48px">
+      <div class="span-row2" style="background:linear-gradient(160deg,#ffb45f,#ff7a3d);border-radius:24px;padding:clamp(22px,5vw,34px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 44px rgba(255,122,61,.28)">
+        <div>
+          <span style="font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.18em;font-weight:800;color:rgba(255,255,255,.85)">BONUS 01</span>
+          <p style="margin:12px 0 0;font-size:clamp(22px,3.5vw,30px);font-weight:900;line-height:1.4;color:#fff">実践用プロンプトテンプレート</p>
+          <p style="margin:12px 0 0;font-size:14px;line-height:1.9;font-weight:600;color:rgba(255,255,255,.9)">仕事・暮らし・学びの場面別に、そのまま貼って使えるプロンプト集。白紙から考える必要がありません。</p>
+        </div>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:8px">
+          <div style="background:rgba(255,255,255,.9);border-radius:10px 10px 10px 2px;padding:9px 12px;font-size:11px;font-weight:800;color:#a8541a">この資料を要点でまとめて…</div>
+          <div style="background:rgba(255,255,255,.55);border-radius:10px 10px 10px 2px;padding:9px 12px;font-size:11px;font-weight:800;color:#8d4614">今週の献立を予算内で…</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,180,95,.28);border-radius:22px;padding:26px">
+        <span style="font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;font-weight:800;color:#ffb45f">BONUS 02</span>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:5px">
+          <span style="height:5px;border-radius:3px;background:#ffb45f"></span>
+          <span style="height:5px;border-radius:3px;background:rgba(255,180,95,.6);width:72%"></span>
+          <span style="height:5px;border-radius:3px;background:rgba(255,180,95,.3);width:46%"></span>
+        </div>
+        <p style="margin:16px 0 0;font-size:18px;font-weight:900;line-height:1.5;color:#fff">30日AI学習ロードマップ</p>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,180,95,.28);border-radius:22px;padding:26px">
+        <span style="font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;font-weight:800;color:#ffb45f">BONUS 03</span>
+        <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:5px;width:52px;height:52px">
+          <span style="background:#ffb45f;border-radius:3px"></span>
+          <span style="background:rgba(255,180,95,.55);border-radius:3px"></span>
+          <span style="background:rgba(255,180,95,.3);border-radius:3px"></span>
+          <span style="background:#ffb45f;border-radius:3px"></span>
+        </div>
+        <p style="margin:16px 0 0;font-size:18px;font-weight:900;line-height:1.5;color:#fff">AIツール早見表</p>
+      </div>
+      <div class="span-col2" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,180,95,.28);border-radius:22px;padding:26px;display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+        <div style="flex:none;display:flex;gap:6px">
+          <span style="width:22px;height:22px;border-radius:6px;background:#ffb45f;color:#1a2b33;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900">✓</span>
+          <span style="width:22px;height:22px;border-radius:6px;background:rgba(255,180,95,.5);color:#1a2b33;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900">✓</span>
+          <span style="width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,180,95,.5)"></span>
+        </div>
+        <div>
+          <span style="font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.16em;font-weight:800;color:#ffb45f">BONUS 04</span>
+          <p style="margin:8px 0 0;font-size:18px;font-weight:900;line-height:1.5;color:#fff">学習進捗チェックシート</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="16 FAQ" id="faq" style="padding:104px 24px;background:#f6fbfa">
+  <div class="wrap w-880">
+    <p style="margin:0;text-align:center;font-family:Outfit,sans-serif;font-size:13px;letter-spacing:.24em;color:#00a99d;font-weight:700">FAQ</p>
+    <h2 style="margin-top:14px;text-align:center">よくあるご質問</h2>
+    <div style="margin-top:44px;display:flex;flex-direction:column;gap:16px">
+      <div class="faq-item">
+        <div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#0b8f86;font-size:20px">Q</span><strong style="font-size:19px;font-weight:900;line-height:1.6">AI初心者でも大丈夫ですか？</strong></div>
+        <div style="margin-top:16px;display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#ff5a3c;font-size:20px">A</span><p style="margin:0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">はい。本プログラムはAIの基礎から順番に進む構成になっています。</p></div>
+      </div>
+      <div class="faq-item">
+        <div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#0b8f86;font-size:20px">Q</span><strong style="font-size:19px;font-weight:900;line-height:1.6">パソコンが苦手でも大丈夫ですか？</strong></div>
+        <div style="margin-top:16px;display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#ff5a3c;font-size:20px">A</span><p style="margin:0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">専門的なプログラミング知識を前提としたプログラムではありません。</p></div>
+      </div>
+      <div class="faq-item">
+        <div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#0b8f86;font-size:20px">Q</span><strong style="font-size:19px;font-weight:900;line-height:1.6">ChatGPTを使ったことがありません。</strong></div>
+        <div style="margin-top:16px;display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#ff5a3c;font-size:20px">A</span><p style="margin:0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">問題ありません。基礎から順番に学ぶことができます。</p></div>
+      </div>
+      <div class="faq-item">
+        <div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#0b8f86;font-size:20px">Q</span><strong style="font-size:19px;font-weight:900;line-height:1.6">すでにChatGPTを使っています。</strong></div>
+        <div style="margin-top:16px;display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#ff5a3c;font-size:20px">A</span><p style="margin:0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">ChatGPTだけでなく、Gemini・Claude・画像・動画・仕事への活用・自動化まで幅広く扱います。</p></div>
+      </div>
+      <div class="faq-item">
+        <div style="display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#0b8f86;font-size:20px">Q</span><strong style="font-size:19px;font-weight:900;line-height:1.6">どのくらいの期間で学べばいいですか？</strong></div>
+        <div style="margin-top:16px;display:flex;gap:14px;align-items:flex-start"><span style="flex:none;font-family:Outfit,sans-serif;font-weight:800;color:#ff5a3c;font-size:20px">A</span><p style="margin:0;font-size:16px;line-height:1.9;font-weight:500;color:#3c5c64">自分のペースで進められます。おすすめは、一気に詰め込むより、順番に実践しながら進める方法です。</p></div>
+      </div>
+    </div>
+    <div style="margin-top:44px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px">
+      <div style="background:#fff;border:1px solid #e3f0ec;border-radius:14px 14px 14px 4px;padding:12px 16px;font-size:12px;font-weight:800;color:#7b969d;box-shadow:0 10px 22px rgba(16,51,60,.06)">他にも聞きたいことがあれば</div>
+      <div style="background:linear-gradient(135deg,#0b8f86,#00a99d);color:#fff;border-radius:14px 14px 4px 14px;padding:12px 16px;font-size:12px;font-weight:800;box-shadow:0 10px 22px rgba(11,143,134,.22)">いつでもご相談ください。</div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="17 クロージング" style="padding:110px 24px 130px;background:linear-gradient(160deg,#0b8f86,#0a5d68 60%,#10333c)">
+  <div style="position:absolute;top:-160px;left:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(143,228,218,.22),rgba(143,228,218,0))"></div>
+  <div class="wrap w-900" style="position:relative;text-align:center;color:#fff">
+    <h2 style="font-size:clamp(24px,4vw,38px)">AIは、これからさらに身近になります。</h2>
+    <p style="margin:24px 0 0;font-size:17px;line-height:2;font-weight:500;opacity:.88">重要なのは、AIについて詳しい人になることではありません。</p>
+    <p style="margin:18px 0 0;font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.4;color:#8fe4da">AIを使える人になること。</p>
+    <p style="margin:26px 0 0;font-size:16px;line-height:2;font-weight:500;opacity:.88">「いつか勉強しよう」ではなく、今、一度体系的に学んでおけば、<br>これから出てくる新しいAIについても理解しやすくなります。</p>
+    <div style="margin-top:48px;background:#fff;color:#10333c;border-radius:30px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 60px rgba(0,0,0,.26)">
+      <p style="margin:0;font-size:15px;font-weight:700;color:#7b969d">本来198,000円相当として設計した</p>
+      <p style="margin:8px 0 0;font-size:28px;font-weight:900">AI実践プログラム</p>
+      <p style="margin:22px 0 0;font-size:15px;font-weight:900;color:#ff5a3c">第1期リリース価格</p>
+      <div style="margin-top:8px;display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap">
+        <strong class="display-2">39,800</strong>
+        <span style="font-size:clamp(16px,2.2vw,24px);font-weight:900">円（税込）</span>
+      </div>
+      <a href="https://info.career-design.co.jp/p/aOalUfigFR77" style="margin-top:30px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff8a3d,#ff5a3c);color:#fff;padding:26px 40px;border-radius:999px;font-weight:900;font-size:clamp(17px,2.6vw,23px);box-shadow:0 16px 38px rgba(255,90,60,.34);max-width:100%;text-align:center">今すぐAI実践プログラムを始める</a>
+      <p style="margin:20px 0 0;font-size:13px;color:#7b969d">※第1期募集終了後は価格を変更する場合があります。</p>
+    </div>
+  </div>
+</section>
+
+<footer style="background:#0a2329;color:rgba(255,255,255,.6);padding:44px 24px 96px">
+  <div class="wrap w-1000" style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <strong style="color:#fff;font-size:16px;font-weight:900">AI実践プログラム</strong>
+    <span style="font-size:13px">5STEP・全18講座・260レッスン／第1期募集</span>
+    <span style="margin-left:auto;font-family:Outfit,sans-serif;font-size:12px;letter-spacing:.08em">© 2026 AI Practical Program</span>
+  </div>
+</footer>
+
+<div class="sticky-bar">
+  <div class="sticky-bar-row">
+    <div class="sticky-price">
+      <span style="font-size:12px;font-weight:900;color:#ff5a3c">第1期リリース価格</span>
+      <strong style="font-family:Outfit,sans-serif;font-size:26px;font-weight:800">39,800</strong>
+      <span style="font-size:13px;font-weight:900">円（税込）</span>
+    </div>
+    <a href="https://info.career-design.co.jp/p/aOalUfigFR77" class="sticky-cta">第1期限定価格で受講する</a>
+  </div>
+</div>
+</body>
+</html>
